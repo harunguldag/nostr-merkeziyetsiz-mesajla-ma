@@ -1,0 +1,26 @@
+﻿.\gradlew.bat : Error
+: Unable to access ja
+rfile C:\Users\wndws\
+Desktop\nostr-messagi
+ng-app\\gradle\wrappe
+r\gradle-wrapper.jar
+At line:1 char:63
++ ... Android\Android
+ Studio\jbr"; .\gradl
+ew.bat assembleDebug 
+2>&1 | Out-F ...
++                    
+              ~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (Error:    
+ Unable t...dle-w    
+rapper.jar:Strin    g
+) [], RemoteExc    ep
+tion
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 

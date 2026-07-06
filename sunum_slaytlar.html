@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nostr Mesajlaşma - Sunum Slaytları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #0d1225;
+            --bg-bottom: #0F1629;
+            --accent-cyan: #7DF9FF;
+            --accent-violet: #A78BFA;
+            --text-main: #E2E8F0;
+            --text-muted: #94A3B8;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-top);
+            color: var(--text-main);
+        }
+
+        /* Her bir bölüm ekranı tam kaplayacak */
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            box-sizing: border-box;
+            border-bottom: 2px dashed rgba(125, 249, 255, 0.1);
+        }
+
+        /* Daha büyük cam kartlar (Sunum / Yüksek Çözünürlük İçin) */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 5rem;
+            box-shadow: none;
+            max-width: 95%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+        }
+
+        /* Özel Başlık Slaytı İçin (Header) */
+        .header-card {
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .header-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+        }
+
+        .header-card h1 {
+            margin: 0 0 1.5rem 0;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .header-card h2 {
+            margin: 0 0 3rem 0;
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--accent-cyan);
+        }
+
+        .authors {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+        }
+
+        .authors strong {
+            color: var(--text-main);
+        }
+
+        /* Ortak İçerik Kartları */
+        .glass-card h3 {
+            margin: 0 0 1.5rem 0;
+            color: var(--accent-violet);
+            font-size: 3.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 2px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .glass-card p,
+        .glass-card ul {
+            margin: 0;
+            line-height: 1.8;
+            font-size: 1.8rem;
+            /* Çok daha büyük font */
+            color: var(--text-main);
+        }
+
+        .glass-card ul {
+            padding-left: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .glass-card li::marker {
+            color: var(--accent-cyan);
+            font-size: 2rem;
+        }
+
+        .references-list {
+            gap: 0 !important;
+        }
+
+        .references-list li {
+            margin-bottom: 0.1rem !important;
+        }
+
+        .references-list li::marker {
+            font-size: 1.3rem !important;
+        }
+
+        /* Resim ve Şema Yer Tutucuları */
+        .image-placeholder {
+            background: rgba(0, 0, 0, 0.3);
+            border: 3px dashed rgba(125, 249, 255, 0.3);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 2rem;
+            min-height: 300px;
+        }
+
+        .row-images {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .row-images .image-placeholder {
+            flex: 1;
+            aspect-ratio: 9/16;
+        }
+
+        /* Tablolar */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            font-size: 1.8rem;
+        }
+
+        th,
+        td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            font-size: 2rem;
+        }
+
+        /* Vurgular */
+        .highlight {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .highlight-v {
+            color: var(--accent-violet);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. SLAYT: BAŞLIK -->
+    <div class="slide">
+        <div class="glass-card header-card">
+            <h1>NOSTR PROTOKOLÜ ÜZERİNDE MERKEZİYETSİZ<br>ANLIK MESAJLAŞMA UYGULAMASI</h1>
+            <h2>Android, Kotlin, Jetpack Compose ve Clean Architecture ile Güvenli İletişim</h2>
+            <div class="authors">
+                <div>Öğrenci: <strong>Adınız Soyadınız</strong></div>
+                <div>Danışman: <strong>Danışman Adı</strong></div>
+                <div>Bölüm: <strong>Bilgisayar Bilimleri</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SLAYT: ANAHTAR KELİMELER -->
+    <div class="glass-card">
+        <h3>🔑 Anahtar Kelimeler</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem;">
+            <span
+                style="background: rgba(125, 249, 255, 0.1); border: 2px solid var(--accent-cyan); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">Nostr
+                Protokolü</span>
+            <span
+                style="background: rgba(167, 139, 250, 0.1); border: 2px solid var(--accent-violet); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">Merkeziyetsiz
+                Sistemler</span>
+            <span
+                style="background: rgba(125, 249, 255, 0.1); border: 2px solid var(--accent-cyan); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">Uçtan
+                Uca Şifreleme (E2EE)</span>
+            <span
+                style="background: rgba(167, 139, 250, 0.1); border: 2px solid var(--accent-violet); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">Android
+                / Kotlin</span>
+            <span
+                style="background: rgba(125, 249, 255, 0.1); border: 2px solid var(--accent-cyan); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">Jetpack
+                Compose</span>
+            <span
+                style="background: rgba(167, 139, 250, 0.1); border: 2px solid var(--accent-violet); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">Clean
+                Architecture</span>
+            <span
+                style="background: rgba(125, 249, 255, 0.1); border: 2px solid var(--accent-cyan); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">WebSocket
+                Bağlantıları</span>
+            <span
+                style="background: rgba(167, 139, 250, 0.1); border: 2px solid var(--accent-violet); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">Kriptografi
+                (secp256k1)</span>
+            <span
+                style="background: rgba(125, 249, 255, 0.1); border: 2px solid var(--accent-cyan); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">Room
+                Database (Offline-First)</span>
+            <span
+                style="background: rgba(167, 139, 250, 0.1); border: 2px solid var(--accent-violet); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">NIP-04
+                Standardı</span>
+            <span
+                style="background: rgba(125, 249, 255, 0.1); border: 2px solid var(--accent-cyan); color: var(--text-main); padding: 1rem 2rem; border-radius: 50px; font-size: 1.6rem; font-weight: 600;">Açık
+                Kaynak (Open Source)</span>
+        </div>
+    </div>
+
+    <!-- 3. SLAYT: GİRİŞ VE AMAÇ -->
+    <div class="slide">
+        <div class="glass-card">
+            <h3>📌 Giriş ve Amaç</h3>
+            <p>
+                Günümüzde popüler anlık mesajlaşma uygulamaları (WhatsApp, Telegram vb.) merkezi sunucu mimarilerine
+                sıkı sıkıya bağımlıdır. Bu merkezi yapı; <span class="highlight">sansür riski</span>, tek bir sunucu
+                çökmesiyle tüm iletişimin durmasına yol açan <span class="highlight">tek nokta hatası (single point of
+                    failure)</span> problemleri ve en önemlisi <span class="highlight">kullanıcı verilerinin ve
+                    mahremiyetinin üçüncü taraflarca kontrol edilmesi</span> gibi aşılması zor yapısal sorunlar
+                barındırır.
+            </p>
+            <br>
+            <p>
+                Bu projenin temel amacı; iletişim altyapısını merkezi bir otoritenin tekelinden kurtararak, kriptografik
+                anahtarlarla (Public/Private Key) çalışan açık kaynaklı <span class="highlight-v">Nostr (Notes and Other
+                    Stuff Transmitted by Relays) protokolü</span> üzerinde işlevsel bir mobil istemci geliştirmektir.
+                Tamamen merkeziyetsiz, sansüre karşı dirençli, güvenli ve <strong>Clean Architecture (Temiz
+                    Mimari)</strong> prensiplerine sadık kalınarak oluşturulmuş modern bir Android uygulaması ile
+                kullanıcıların verileri üzerinde tam kontrol sahibi olduğu bir haberleşme ortamı sunulması
+                hedeflenmektedir.
+            </p>
+        </div>
+    </div>
+
+    <!-- 4. SLAYT: NOSTR PROTOKOLÜ NEDİR? -->
+    <div class="slide">
+        <div class="glass-card">
+            <h3>Nostr Protokolü Nedir?</h3>
+            <p>
+                <strong>Kuruluş ve Kökeni:</strong> Nostr (Notes and Other Stuff Transmitted by Relays), 2020 yılının
+                sonlarında "fiatjaf" takma adlı açık kaynak geliştiricisi tarafından yaratılmıştır. Geleneksel
+                şirketlerin aksine belirli bir merkezi, genel merkezi veya CEO'su yoktur. Tamamen açık kaynaklı olarak
+                internet üzerinde "merkeziyetsiz" bir yapıda kurulmuş küresel bir protokoldür.
+            </p>
+            <br>
+            <p>
+                <strong>Kullanım Oranları ve Büyüme:</strong> 2022'nin sonlarında Twitter'ın kurucu ortağı Jack
+                Dorsey'in projeye finansal destek (14 BTC) sağlamasıyla devasa bir ivme kazanmıştır. Günümüzde dünya
+                çapında milyonlarca kayıtlı kriptografik kimliğe (Public Key) ulaşmış olup, özellikle ifade özgürlüğü
+                arayan teknoloji toplulukları tarafından yüz binlerce aktif kullanıcıyla yoğun bir şekilde
+                kullanılmaktadır.
+            </p>
+            <br>
+            <p>
+                <strong>Temel Felsefesi:</strong> Kullanıcılar hesaplarını kendi şifreleme anahtarlarıyla
+                (Public/Private Key) yönetir ve verilerini diledikleri aktarıcılar (Relay) üzerinden özgürce
+                paylaşırlar. Hiçbir platform verilerinizi satamaz, sizi engelleyemez veya hesabınızı silemez.
+            </p>
+        </div>
+    </div>
+
+    <!-- 5. SLAYT: AĞ MİMARİSİ -->
+    <div class="slide">
+        <div class="glass-card">
+            <h3>Ağ Mimarisi</h3>
+            <p>
+                Geleneksel merkezi sunucuların aksine, Nostr ağında veriler birden fazla bağımsız Relay (aktarıcı
+                sunucu) üzerinde asenkron olarak dağıtılır. Herhangi bir Relay'in kapatılması veya engellenmesi
+                durumunda dahi istemciler, bağlı oldukları diğer Relay'ler üzerinden iletişimlerini kesintisiz olarak
+                sürdürmeye devam ederler. Bu yapı, tam anlamıyla sansüre dirençli bir ekosistem oluşturur.
+            </p>
+            <p><strong>Bulut Tabanlı Tasarım:</strong></p>
+            <div class="image-placeholder" style="margin-top: 2rem; min-height: 500px;">
+                Merkezi vs Merkeziyetsiz Ağ Şeması<br>
+                (Buraya sunumunuz için yüksek çözünürlüklü vektörel şemanızı ekleyebilirsiniz)
+            </div>
+            <p><strong>Relay Tabanlı Tasarım:</strong></p>
+            <div class="image-placeholder" style="margin-top: 2rem; min-height: 500px;">
+                Merkezi vs Merkeziyetsiz Ağ Şeması<br>
+                (Buraya sunumunuz için yüksek çözünürlüklü vektörel şemanızı ekleyebilirsiniz)
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. SLAYT: KULLANIM VE BAŞLANGIÇ -->
+    <div class="slide">
+        <div class="glass-card">
+            <h3>Uygulama Kullanımı ve Başlangıç</h3>
+            <p>
+                <strong>1. Otomatik Kimlik (Hex Kod) Oluşturma:</strong> Uygulama ilk açıldığında arka planda otomatik
+                olarak şifreleme algoritmalarıyla (secp256k1) size özel bir "Private Key" (Gizli Anahtar) ve bundan
+                türetilen 64 karakterlik bir Hex "Public Key" (Açık Anahtar) üretilir. Klasik uygulamaların aksine
+                telefon numarası veya e-posta ile kayıt olmanıza gerek yoktur; ağdaki kimliğiniz bu kriptografik Hex
+                kodlarıdır.
+            </p>
+            <br>
+            <p>
+                <strong>2. Profil ve İsim Belirleme:</strong> Kullanıcılar, oluşturulan bu anonim Hex kodlarına
+                diledikleri bir kullanıcı adı tanımlayabilirler. İsim belirleme işlemi, Nostr ağına özel bir Metadata
+                paketi (Kind 30078) olarak yayınlanır ve ağdaki diğer kullanıcıların sizi isminizle tanımasını sağlar.
+            </p>
+            <br>
+            <p>
+                <strong>3. Kişi Ekleme ve Mesajlaşmaya Başlama:</strong> Yeni bir kişi eklemek için karşı tarafın 64
+                karakterlik Public Key'ini kopyalayıp yapıştırabilir veya profil ekranındaki QR kodunu kamerayla
+                taratabilirsiniz. Arkadaşlık isteği gönderildiğinde ağ üzerinden şifreli bir davet iletilir. İki taraf
+                onaylaştıktan sonra, doğrudan NIP-04 standartlarıyla şifrelenmiş güvenli özel mesajlaşma (DM)
+                başlatılır.
+            </p>
+        </div>
+    </div>
+
+    <!-- 7. SLAYT: BULGULAR VE TEKNİK ÖZELLİKLER -->
+    <div class="slide">
+        <div class="glass-card">
+            <h3>Bulgular ve Teknik Özellikler</h3>
+            <ul>
+                <li>
+                    <strong>Kriptografik Güvenlik (NIP-04):</strong> İki kullanıcı arasındaki özel mesajlaşmalar (DM),
+                    NIP-04 standardı çerçevesinde AES-256-CBC algoritması ile uçtan uca şifrelenmektedir. Veri imzalama
+                    ve kimlik doğrulama süreçleri için secp256k1 eliptik eğrisi üzerinde çalışan Schnorr imzaları
+                    (BIP-340) kullanılarak üst düzey güvenlik sağlanmıştır.
+                </li>
+                <li>
+                    <strong>Kesintisiz Bağlantı ve Ağırlıklı Relay İletişimi:</strong> İstemci, aynı anda üç farklı
+                    bağımsız Nostr relay sunucusuna (wss://relay.damus.io, wss://nos.lol, wss://relay.nostr.band) eş
+                    zamanlı WebSocket bağlantısı kurar. Ağ kopmalarına karşı entegre edilen "Üstel Geri Çekilme
+                    (Exponential Backoff)" algoritması ile akıllı ve sunucuyu yormayan bir yeniden bağlantı mekanizması
+                    devrededir.
+                </li>
+                <li>
+                    <strong>Gelişmiş Veri Algoritmaları (Event Deduplikasyon):</strong> Çoklu relay bağlantısından
+                    kaynaklanabilecek aynı mesajın defalarca alınması sorunu, bellek dostu ConcurrentHashMap yapısı
+                    kullanılarak geliştirilen <em>Event Deduplikasyon (Tekilleştirme)</em> algoritması sayesinde etkin
+                    biçimde engellenmiştir.
+                </li>
+                <li>
+                    <strong>Modern Arayüz ve Reaktif Veri Yönetimi:</strong> Uygulama arayüzü, Google'ın modern
+                    deklaratif UI çatısı Jetpack Compose ile ve projeye özgü "Liquid Glass" (Cam efekti) tasarım diliyle
+                    sıfırdan inşa edilmiştir. "Offline-First" prensibiyle Room Database kullanılarak gecikmesiz bir
+                    deneyim elde edilmiştir.
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 8. SLAYT: EKRAN GÖRÜNTÜLERİ -->
+    <div class="slide">
+        <div class="glass-card">
+            <h3>📱 Uygulama Arayüzü (Liquid Glass)</h3>
+            <div class="row-images">
+                <div class="image-placeholder">
+                    Ekran 1:<br>Sohbet Listesi<br>(HomeScreen)
+                </div>
+                <div class="image-placeholder">
+                    Ekran 2:<br>Özel Mesajlaşma<br>(ChatDetailScreen)
+                </div>
+                <div class="image-placeholder">
+                    Ekran 3:<br>QR Kod Paylaşımı<br>(Profil Ekranı)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. SLAYT: SİSTEM MİMARİSİ VE TABLO -->
+    <div class="slide">
+        <div class="glass-card">
+            <h3>🏗️ Sistem Mimarisi ve Nostr Standartları</h3>
+
+            <div class="image-placeholder" style="aspect-ratio: 21/9; min-height: 400px; margin-bottom: 2rem;">
+                4 Katmanlı Clean Architecture Şeması<br>
+                (UI &rarr; ViewModel &rarr; Repository &rarr; Veri Katmanı)
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Kullanılan Event Kind</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Özel Mesaj (DM)</td>
+                        <td>Kind 4 (NIP-04)</td>
+                        <td>Uçtan uca şifreli birebir iletişim</td>
+                    </tr>
+                    <tr>
+                        <td>Genel Sohbet</td>
+                        <td>Kind 20001</td>
+                        <td>Herkese açık filtreli iletişim</td>
+                    </tr>
+                    <tr>
+                        <td>Grup Sohbeti</td>
+                        <td>Kind 20002</td>
+                        <td>Davet tabanlı çoklu sohbet</td>
+                    </tr>
+                    <tr>
+                        <td>Kullanıcı Profili</td>
+                        <td>Kind 30078</td>
+                        <td>Public Key'e bağlı kimlik metadata'sı</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 10. SLAYT: SONUÇ VE ÖNERİLER -->
+    <div class="slide">
+        <div class="glass-card">
+            <h3>🎯 Sonuç ve Öneriler</h3>
+            <p>
+                Bu proje çalışması sonucunda; merkezi sunucu risklerinden tamamen arındırılmış, NIP standartlarıyla
+                (NIP-01, NIP-04) tam uyumlu çalışan ve yüksek performanslı bir Android mesajlaşma istemcisi başarıyla
+                hayata geçirilmiştir. Özel şifreli mesajlaşma, davet tabanlı grup sohbetleri ve herkese açık genel
+                sohbet gibi temel iletişim işlevleri sorunsuz olarak sağlanmıştır. Elde edilen bulgular, Nostr
+                protokolünün ifade özgürlüğünü ve kişisel mahremiyeti koruyan iletişim ağları kurmak için son derece
+                güçlü ve esnek bir altyapı sunduğunu kanıtlamaktadır.
+            </p>
+            <br>
+            <p>
+                <strong>Gelecek Çalışmalar ve Geliştirme Önerileri:</strong>
+            </p>
+            <ul>
+                <li>Mevcut NIP-04 şifreleme standardının bilinen zafiyetlerini (mesaj uzunluğu sızıntısı vb.) gidermek
+                    amacıyla, daha modern ve güvenli olan <strong>NIP-44 (Versioned Encryption)</strong> standardına
+                    geçiş yapılması.</li>
+                <li>Kullanıcıların Private Key (özel anahtar) güvenliğini en üst düzeye çıkarmak için, anahtarların
+                    donanım destekli <strong>Android Keystore</strong> sistemi üzerinde şifrelenerek saklanması.</li>
+                <li>Ağ bağlantısının olmadığı ortamlarda mesajların kuyruğa alınıp bağlantı geldiğinde iletilmesini
+                    sağlayacak <strong>Çevrimdışı Mesaj Kuyruğu (Offline Queue)</strong> entegrasyonu.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 11. SLAYT: KAYNAKÇA -->
+    <div class="slide">
+        <div class="glass-card" style="padding: 4rem;">
+            <h3>Kaynakça</h3>
+            <ul class="references-list"
+                style="list-style-type: decimal; font-size: 1.4rem; line-height: 1.2; padding-left: 2rem;">
+                <li>Ermoshina, K., Musiani, F., & Halpin, H. (2017). End-to-end encrypted messaging protocols: An
+                    overview. <em>Proceedings of IFIP Internet Science Conference</em>, 244-254.</li>
+                <li>IETF. (2011). The WebSocket Protocol, RFC 6455. <a
+                        href="https://datatracker.ietf.org/doc/html/rfc6455"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://datatracker.ietf.org/doc/html/rfc6455</a>
+                </li>
+                <li>fiatjaf. (2020). Nostr Protocol Specification. <a href="https://github.com/nostr-protocol/nostr"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://github.com/nostr-protocol/nostr</a>
+                </li>
+                <li>fiatjaf. (2021a). NIP-01: Basic protocol flow description. <a
+                        href="https://github.com/nostr-protocol/nips/blob/master/01.md"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://github.com/nostr-protocol/nips/blob/master/01.md</a>
+                </li>
+                <li>fiatjaf. (2021b). NIP-04: Encrypted Direct Message. <a
+                        href="https://github.com/nostr-protocol/nips/blob/master/04.md"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://github.com/nostr-protocol/nips/blob/master/04.md</a>
+                </li>
+                <li>Google. (2024a). Jetpack Compose documentation. <a
+                        href="https://developer.android.com/jetpack/compose"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://developer.android.com/jetpack/compose</a>
+                </li>
+                <li>Google. (2024b). Room Persistence Library. <a
+                        href="https://developer.android.com/training/data-storage/room"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://developer.android.com/training/data-storage/room</a>
+                </li>
+                <li>Google. (2024c). Android Architecture Guide. <a
+                        href="https://developer.android.com/topic/architecture"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://developer.android.com/topic/architecture</a>
+                </li>
+                <li>Martin, R. C. (2017). <em>Clean Architecture: A Craftsman's Guide to Software Structure and
+                        Design</em>. Prentice Hall.</li>
+                <li>Square. (2023). OkHttp WebSocket Documentation. <a
+                        href="https://square.github.io/okhttp/4.x/okhttp/okhttp3/-web-socket/"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://square.github.io/okhttp/4.x/okhttp/okhttp3/-web-socket/</a>
+                </li>
+                <li>Vitorpamplona. (2024). Quartz Nostr Library (Amethyst). <a
+                        href="https://github.com/vitorpamplona/amethyst"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://github.com/vitorpamplona/amethyst</a>
+                </li>
+                <li>Wuille, P., Nick, J., & Ruffing, T. (2020). Schnorr Signatures for secp256k1, BIP-340. <a
+                        href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki</a>
+                </li>
+                <li>WEB_1. (2026). Nostr Protocol — Official Website. <a href="https://nostr.com"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://nostr.com</a>, 09/05/2026</li>
+                <li>WEB_2. (2026). relay.damus.io — Damus Nostr Relay. <a href="https://relay.damus.io"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://relay.damus.io</a>, 09/05/2026
+                </li>
+                <li>WEB_3. (2026). nos.lol — Nostr Relay. <a href="https://nos.lol"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://nos.lol</a>, 09/05/2026</li>
+                <li>WEB_4. (2026). relay.nostr.band — Nostr Band Relay. <a href="https://relay.nostr.band"
+                        style="color: var(--accent-cyan); text-decoration: none;">https://relay.nostr.band</a>,
+                    09/05/2026</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+
+</html>
