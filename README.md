@@ -4,7 +4,7 @@ Bu proje, Nostr protokolünü kullanan merkeziyetsiz, uçtan uca şifreli (NIP-0
 
 Uygulama, kullanıcıların güvenli bir şekilde birbirleriyle mesajlaşmasını, arkadaş eklemesini ve genel sohbet odalarına katılmasını sağlamak amacıyla geliştirilmiştir.
 
-## ✨ Özellikler
+##  Özellikler
 
 - **Merkeziyetsiz Kimlik:** Kimliğiniz bir `secp256k1` anahtar çiftinden ibarettir. E-posta veya telefon numarası gerekmez.
 - **Uçtan Uca Şifreli DM'ler (NIP-04):** Özel mesajlar gönderici ve alıcı arasında şifrelenir. Röleler veya ağ üzerindeki başkaları içeriği okuyamaz.
@@ -13,7 +13,7 @@ Uygulama, kullanıcıların güvenli bir şekilde birbirleriyle mesajlaşmasın�
 - **Çevrimdışı Destek:** Gelen ve giden mesajlar cihaz üzerinde Room veritabanında saklanır. Çevrimdışı iken eski mesajlara erişilebilir.
 - **Otomatik Röle Yönetimi:** Bağlantı koptuğunda üstel geri çekilme (exponential backoff) mantığıyla otomatik olarak rölelere yeniden bağlanır.
 
-## 🛠 Kullanılan Teknolojiler
+##  Kullanılan Teknolojiler
 
 - **Platform:** Android
 - **Dil:** Kotlin
@@ -23,7 +23,7 @@ Uygulama, kullanıcıların güvenli bir şekilde birbirleriyle mesajlaşmasın�
 - **Mimari:** MVVM (Model-View-ViewModel)
 - **Kriptografi:** Secp256k1 (Bitcoin kriptografisi), AES-256-CBC
 
-## 🏗️ Mimari ve Çalışma Mantığı
+##  Mimari ve Çalışma Mantığı
 
 Uygulamanın kendi sunucusu **yoktur**. Bunun yerine 3 farklı genel Nostr rölesine eşzamanlı olarak bağlanır:
 - `wss://relay.damus.io`
@@ -39,7 +39,7 @@ Bu röleler mesajların iletilmesinden ve (gecici olarak) saklanmasından soruml
 
 Detaylı mimari açıklamaları için [architecture_explanationTR.md](architecture_explanationTR.md) dosyasına göz atabilirsiniz.
 
-## 🚀 Kurulum ve Çalıştırma
+##  Kurulum ve Çalıştırma
 
 1. Projeyi bilgisayarınıza klonlayın.
 2. Android Studio'yu açıp projeyi import edin.
